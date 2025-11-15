@@ -1,0 +1,24 @@
+CC = gcc
+CFLAGS = -Wall -Wextra -std=c11 -g
+
+
+OBJ = main.o usuarios.o productos.o
+
+
+all: sistema_tienda
+
+
+sistema_tienda: $(OBJ)
+	$(CC) $(CFLAGS) -o $@ $(OBJ)
+
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $<
+
+
+%.s: %.c
+	$(CC) $(CFLAGS) -S $<
+
+
+clean:
+	rm -f *.o *.s sistema_tienda
